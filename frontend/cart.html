@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart - FoodExpress</title>
+  <meta name="description" content="Review your cart items, adjust quantities, apply discount codes, and checkout with FoodExpress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/restaurant.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" aria-label="FoodExpress Home">
+        <div class="brand-logo-icon">🍔</div>
+        <div>Food<span>Express</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+          <li><a href="orders.html" class="nav-link">My Orders</a></li>
+          <li><a href="restaurant-owner/dashboard.html" class="nav-link">Partner Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-button" aria-label="View Shopping Cart">
+          <span>🛒</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+
+        <div id="navbar-auth-container">
+          <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Your Order Cart</h1>
+          <p class="section-subtitle" id="cart-restaurant-subtitle">Review items from your selected restaurant</p>
+        </div>
+        <button id="clear-cart-btn" class="btn btn-outline btn-sm" onclick="clearAllCart()" style="display: none;">
+          🗑️ Clear Cart
+        </button>
+      </div>
+
+      <!-- Main Cart Layout Grid -->
+      <div id="cart-layout-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-xl); align-items: start;">
+        
+        <!-- Cart Items List Container -->
+        <div id="cart-items-wrapper">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Order Summary & Checkout Card -->
+        <div id="cart-summary-sidebar" style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--spacing-lg); box-shadow: var(--shadow-sm); position: sticky; top: 90px;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem;">
+            Order Summary
+          </h3>
+
+          <!-- Promo Code Input -->
+          <div style="margin-bottom: var(--spacing-lg);">
+            <label style="font-size: var(--font-size-xs); font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Have a promo code?</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="promo-input" class="form-control" placeholder="Try FOODEXPRESS20" style="text-transform: uppercase;">
+              <button class="btn btn-secondary btn-sm" onclick="applyCoupon()">Apply</button>
+            </div>
+            <div id="promo-message" style="margin-top: 0.25rem; font-size: var(--font-size-xs);"></div>
+          </div>
+
+          <!-- Price Calculation Lines -->
+          <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: var(--font-size-sm); border-bottom: 1px solid var(--border-light); padding-bottom: var(--spacing-md); margin-bottom: var(--spacing-md);">
+            <div style="display: flex; justify-content: space-between;">
+              <span class="text-muted">Item Subtotal</span>
+              <strong id="cart-subtotal">₹0.00</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <span class="text-muted">Delivery Fee</span>
+              <span id="cart-delivery">₹0.00</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <span class="text-muted">Taxes & Fees (5%)</span>
+              <span id="cart-tax">₹0.00</span>
+            </div>
+
+            <div id="cart-discount-row" style="display: none; justify-content: space-between; color: var(--success); font-weight: 600;">
+              <span>Discount</span>
+              <span id="cart-discount">-₹0.00</span>
+            </div>
+          </div>
+
+          <!-- Grand Total -->
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--spacing-lg);">
+            <span style="font-size: var(--font-size-base); font-weight: 700;">Total To Pay</span>
+            <span id="cart-grand-total" style="font-size: var(--font-size-2xl); font-weight: 800; color: var(--primary);">₹0.00</span>
+          </div>
+
+          <!-- Checkout CTA -->
+          <a href="checkout.html" id="proceed-checkout-btn" class="btn btn-primary btn-block btn-lg">
+            Proceed to Checkout →
+          </a>
+
+          <p style="font-size: var(--font-size-xs); color: var(--text-muted); text-align: center; margin-top: var(--spacing-sm);">
+            🛡️ Safe and contactless test delivery
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Empty Cart Fallback -->
+      <div id="cart-empty-view" style="display: none; text-align: center; padding: 4rem 1rem; background: white; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+        <h2>Your Cart is Currently Empty</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; max-width: 420px; margin-left: auto; margin-right: auto;">
+          Good food is always cooking! Explore local menus and add dishes to your tray.
+        </p>
+        <a href="restaurants.html" class="btn btn-primary btn-lg">Explore Restaurants</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: white;">
+            <div class="brand-logo-icon">🍔</div>
+            <div>Food<span style="color: #ff7a45;">Express</span></div>
+          </a>
+          <p>Fresh, gourmet meals delivered quickly from the kitchen to your table.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <ul class="footer-links">
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="restaurants.html?category=pizza">Pizzas</a></li>
+            <li><a href="restaurants.html?category=burgers">Burgers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Orders</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Past Orders</a></li>
+            <li><a href="cart.html">View Cart</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="restaurant-owner/dashboard.html">Owner Dashboard</a></li>
+            <li><a href="admin/dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FoodExpress Inc. All rights reserved.</p>
+        <p>Phase 1 Static Foundation</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/restaurant.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartPage();
+
+      window.addEventListener('cartUpdated', () => {
+        renderCartPage();
+      });
+    });
+
+    function renderCartPage() {
+      const cart = CartManager.getCart();
+      const totals = CartManager.getTotals();
+
+      const layoutGrid = document.getElementById('cart-layout-grid');
+      const emptyView = document.getElementById('cart-empty-view');
+      const clearBtn = document.getElementById('clear-cart-btn');
+      const subtitle = document.getElementById('cart-restaurant-subtitle');
+
+      if (!cart.items || cart.items.length === 0) {
+        layoutGrid.style.display = 'none';
+        emptyView.style.display = 'block';
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (subtitle) subtitle.textContent = "Your cart is empty";
+        return;
+      }
+
+      layoutGrid.style.display = 'grid';
+      emptyView.style.display = 'none';
+      if (clearBtn) clearBtn.style.display = 'inline-flex';
+      if (subtitle) subtitle.innerHTML = `Ordering from <strong style="color: var(--primary);">${cart.restaurantName}</strong>`;
+
+      // Render Item rows
+      const wrapper = document.getElementById('cart-items-wrapper');
+      wrapper.innerHTML = cart.items.map(item => `
+        <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="${item.imageUrl}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-md);">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem;">
+                <span class="diet-indicator ${item.isVeg ? 'veg' : 'non-veg'}"></span>
+                <h4 style="font-size: 1rem; font-weight: 700;">${item.name}</h4>
+              </div>
+              <div style="color: var(--text-muted); font-size: 0.85rem;">Unit Price: ${formatCurrency(item.price)}</div>
+              <div style="font-weight: 700; color: var(--primary); margin-top: 0.2rem;">Subtotal: ${formatCurrency(item.price * item.quantity)}</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="qty-controller">
+              <button class="qty-btn" onclick="CartManager.updateQuantity(${item.id}, -1)">−</button>
+              <span class="qty-display">${item.quantity}</span>
+              <button class="qty-btn" onclick="CartManager.updateQuantity(${item.id}, 1)">+</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="CartManager.removeFromCart(${item.id})" style="color: var(--danger); border: none; padding: 0.4rem 0.6rem;" title="Remove Item">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Update Summary Values
+      document.getElementById('cart-subtotal').textContent = formatCurrency(totals.subtotal);
+      document.getElementById('cart-delivery').textContent = formatCurrency(totals.deliveryFee);
+      document.getElementById('cart-tax').textContent = formatCurrency(totals.tax);
+      
+      const discountRow = document.getElementById('cart-discount-row');
+      const discountVal = document.getElementById('cart-discount');
+      if (totals.discount > 0) {
+        discountRow.style.display = 'flex';
+        discountVal.textContent = `-${formatCurrency(totals.discount)}`;
+      } else {
+        discountRow.style.display = 'none';
+      }
+
+      document.getElementById('cart-grand-total').textContent = formatCurrency(totals.total);
+
+      // Set current promo in input if applied
+      const promoInput = document.getElementById('promo-input');
+      const promoMsg = document.getElementById('promo-message');
+      if (cart.promoCode) {
+        promoInput.value = cart.promoCode;
+        promoMsg.innerHTML = `<span style="color: var(--success); font-weight: 600;">✓ ${cart.promoCode} applied (${cart.discountPercent}% OFF) <a href="#" onclick="removeCoupon(event)" style="color: var(--danger); margin-left: 6px; text-decoration: underline;">Remove</a></span>`;
+      } else {
+        promoMsg.innerHTML = '';
+      }
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('promo-input').value;
+      const res = CartManager.applyPromo(code);
+      const msg = document.getElementById('promo-message');
+      if (!res.success) {
+        msg.innerHTML = `<span style="color: var(--danger); font-weight: 600;">${res.message}</span>`;
+      }
+    }
+
+    function removeCoupon(e) {
+      e.preventDefault();
+      CartManager.removePromo();
+    }
+
+    function clearAllCart() {
+      if (confirm("Are you sure you want to remove all items from your cart?")) {
+        CartManager.clearCart();
+        showToast("Cart cleared", "info");
+      }
+    }
+  </script>
+</body>
+</html>

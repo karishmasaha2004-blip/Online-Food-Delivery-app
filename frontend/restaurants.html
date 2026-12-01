@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Restaurants - FoodExpress</title>
+  <meta name="description" content="Browse and filter restaurants by cuisine, rating, delivery time, and offers on FoodExpress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/restaurant.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" aria-label="FoodExpress Home">
+        <div class="brand-logo-icon">🍔</div>
+        <div>Food<span>Express</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="restaurants.html" class="nav-link active">Restaurants</a></li>
+          <li><a href="orders.html" class="nav-link">My Orders</a></li>
+          <li><a href="restaurant-owner/dashboard.html" class="nav-link">Partner Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-button" aria-label="View Shopping Cart">
+          <span>🛒</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+
+        <div id="navbar-auth-container">
+          <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      
+      <!-- Page Title & Stats Header -->
+      <div class="section-header" style="margin-bottom: var(--spacing-lg);">
+        <div>
+          <h1 class="section-title">Discover Restaurants</h1>
+          <p class="section-subtitle" id="restaurant-count-text">Exploring delicious local cuisines and kitchens</p>
+        </div>
+      </div>
+
+      <!-- Filter & Search Control Bar -->
+      <div class="catalog-filter-bar">
+        <!-- Search input -->
+        <div style="flex: 1; min-width: 260px; max-width: 400px; position: relative;">
+          <input type="text" id="catalog-search-input" class="form-control" placeholder="Search by restaurant or dish..." autocomplete="off">
+          <span style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;">🔍</span>
+        </div>
+
+        <!-- Sort Select -->
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <label for="sort-select" style="font-size: var(--font-size-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Sort By:</label>
+          <select id="sort-select" class="form-control" style="width: auto; padding: 0.5rem 0.75rem;">
+            <option value="recommended">Recommended</option>
+            <option value="rating">Top Rated</option>
+            <option value="delivery">Fastest Delivery</option>
+            <option value="fee">Lowest Delivery Fee</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div style="margin-bottom: var(--spacing-xl); overflow-x: auto; padding-bottom: 0.25rem;">
+        <div class="filter-pills" id="category-pills-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Restaurants Grid -->
+      <div class="restaurants-grid" id="restaurants-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="no-results-state" style="display: none; text-align: center; padding: 4rem 1rem; background: white; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">🍽️</div>
+        <h3>No restaurants found</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Try adjusting your keywords or clearing selected category filters.</p>
+        <button class="btn btn-primary btn-sm" onclick="resetFilters()">Reset All Filters</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: white;">
+            <div class="brand-logo-icon">🍔</div>
+            <div>Food<span style="color: #ff7a45;">Express</span></div>
+          </a>
+          <p>Connecting hungry diners with the most delicious local food delivery options in town.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <ul class="footer-links">
+            <li><a href="restaurants.html">All Restaurants</a></li>
+            <li><a href="restaurants.html?category=pizza">Pizza Delivery</a></li>
+            <li><a href="restaurants.html?category=burgers">Burgers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Order Status</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Partners</h4>
+          <ul class="footer-links">
+            <li><a href="restaurant-owner/dashboard.html">Owner Dashboard</a></li>
+            <li><a href="admin/dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FoodExpress Inc. All rights reserved.</p>
+        <p>Phase 1 Static Foundation</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/restaurant.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    let activeCategory = 'all';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Check query params
+      const querySearch = getUrlParam('search');
+      const queryCategory = getUrlParam('category');
+
+      if (querySearch) {
+        document.getElementById('catalog-search-input').value = querySearch;
+      }
+      if (queryCategory) {
+        activeCategory = queryCategory;
+      }
+      await loadRestaurants();
+
+      renderCategoryPills();
+      applyFiltersAndRender();
+      //renderCategoryPills();
+      //applyFiltersAndRender();
+
+      // Listeners
+      const searchInput = document.getElementById('catalog-search-input');
+      searchInput.addEventListener('input', () => {
+        applyFiltersAndRender();
+      });
+
+      const sortSelect = document.getElementById('sort-select');
+      sortSelect.addEventListener('change', () => {
+        applyFiltersAndRender();
+      });
+    });
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills-container');
+      if (!container) return;
+
+      const categories = [{ id: 'all', name: 'All Cuisines', icon: '🍽️' }, ...getCategories()];
+
+      container.innerHTML = categories.map(cat => `
+        <button 
+          class="filter-pill ${activeCategory === cat.id ? 'active' : ''}" 
+          onclick="selectCategory('${cat.id}')">
+          ${cat.icon} ${cat.name}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategoryPills();
+      applyFiltersAndRender();
+    }
+
+    function applyFiltersAndRender() {
+      const searchVal = document.getElementById('catalog-search-input').value;
+      const sortVal = document.getElementById('sort-select').value;
+
+      const results = searchRestaurants(searchVal, activeCategory, sortVal);
+      renderRestaurantCards(results);
+
+      const countText = document.getElementById('restaurant-count-text');
+      if (countText) {
+        countText.textContent = `Showing ${results.length} kitchen${results.length === 1 ? '' : 's'} ready for delivery`;
+      }
+    }
+
+    function renderRestaurantCards(restaurants) {
+      console.log("RESTAURANTS BEING DISPLAYED:", restaurants);
+      console.log("RESTAURANT IDS:", restaurants.map(r => ({
+      name: r.name,
+      id: r.id
+    })));
+      const grid = document.getElementById('restaurants-grid');
+      const emptyState = document.getElementById('no-results-state');
+      if (!grid) return;
+
+      if (!restaurants || restaurants.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      grid.innerHTML = restaurants.map(r => `
+        <div class="restaurant-card">
+          <div class="restaurant-card-img-wrapper">
+            <img src="${r.imageUrl}" alt="${r.name}" class="restaurant-card-img" loading="lazy">
+            <div class="restaurant-card-badges">
+              <span class="rating-badge">★ ${r.rating} (${r.reviewsCount})</span>
+              ${r.promo ? `<span class="badge badge-warning">${r.promo}</span>` : ''}
+            </div>
+          </div>
+          <div class="restaurant-card-body">
+            <div class="restaurant-card-header">
+              <h3 class="restaurant-card-title">${r.name}</h3>
+            </div>
+            <p class="restaurant-card-cuisine">${r.cuisine}</p>
+            <div class="restaurant-card-meta">
+              <span class="restaurant-card-meta-item">⏱️ ${r.deliveryTime}</span>
+              <span class="restaurant-card-meta-item">🛵 $${r.deliveryFee.toFixed(2)}</span>
+              <span class="restaurant-card-meta-item" style="margin-left: auto;">
+                <a href="restaurant.html?id=${r.id}" class="btn btn-primary btn-sm">View Menu →</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetFilters() {
+      document.getElementById('catalog-search-input').value = '';
+      document.getElementById('sort-select').value = 'recommended';
+      activeCategory = 'all';
+      renderCategoryPills();
+      applyFiltersAndRender();
+    }
+  </script>
+</body>
+</html>

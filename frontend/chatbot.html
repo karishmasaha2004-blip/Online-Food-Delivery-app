@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodExpress Chatbot</title>
+
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+
+<body>
+
+    <div class="chatbot-container">
+
+        <div class="chatbot-header">
+            <div>
+                <h2>🤖 FoodExpress Assistant</h2>
+                <p>How can I help you?</p>
+            </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+
+            <div class="message bot-message">
+                👋 Hello! I'm the FoodExpress Assistant.
+                <br><br>
+                You can ask me about orders, payments, delivery,
+                cancellation, invoices and more.
+            </div>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Type your question..."
+                autocomplete="off"
+            >
+
+            <button id="send-button">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="js/chatbot.js"></script>
+
+</body>
+</html>

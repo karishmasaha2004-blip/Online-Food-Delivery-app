@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu - FoodExpress</title>
+  <meta name="description" content="View menu, food items, prices, and order online from local restaurants.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/restaurant.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" aria-label="FoodExpress Home">
+        <div class="brand-logo-icon">🍔</div>
+        <div>Food<span>Express</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="restaurants.html" class="nav-link active">Restaurants</a></li>
+          <li><a href="orders.html" class="nav-link">My Orders</a></li>
+          <li><a href="restaurant-owner/dashboard.html" class="nav-link">Partner Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-button" aria-label="View Shopping Cart">
+          <span>🛒</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+
+        <div id="navbar-auth-container">
+          <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Restaurant Header Card -->
+    <section class="restaurant-hero" id="restaurant-hero-section">
+      <div class="container">
+        <div class="restaurant-header-card" id="restaurant-header-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="container">
+      <div class="menu-layout">
+        
+        <!-- Sticky Category Nav Sidebar -->
+        <aside class="menu-sidebar">
+          <h4>Menu Categories</h4>
+          <ul class="menu-nav-list" id="menu-categories-nav">
+            <!-- Populated by JS -->
+          </ul>
+        </aside>
+
+        <!-- Food Items List -->
+        <div class="menu-content" id="menu-items-content">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: white;">
+            <div class="brand-logo-icon">🍔</div>
+            <div>Food<span style="color: #ff7a45;">Express</span></div>
+          </a>
+          <p>Hand-crafted meals prepared by top culinary masters delivered to your doorstep.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <ul class="footer-links">
+            <li><a href="restaurants.html">All Restaurants</a></li>
+            <li><a href="restaurants.html?category=pizza">Pizza Delivery</a></li>
+            <li><a href="restaurants.html?category=burgers">Gourmet Burgers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="cart.html">View Cart</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Partners</h4>
+          <ul class="footer-links">
+            <li><a href="restaurant-owner/dashboard.html">Owner Dashboard</a></li>
+            <li><a href="admin/dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FoodExpress Inc. All rights reserved.</p>
+        <p>Phase 1 Static Foundation</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/restaurant.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    let currentRestaurant = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadRestaurants();
+    const urlParams = new URLSearchParams(window.location.search);
+    const restaurantId = urlParams.get('id') || 1;
+
+
+
+  currentRestaurant = getRestaurantById(restaurantId);
+  if (!currentRestaurant) {
+    console.error("Restaurant not found:", restaurantId);
+    return;
+}
+  const backendMenu = await loadRestaurantMenuFromBackend(restaurantId);
+  console.log("BACKEND MENU:", backendMenu);
+
+if (backendMenu) {
+    currentRestaurant.menu = backendMenu;
+}
+    console.log("URL RESTAURANT ID:", restaurantId);
+console.log("CURRENT RESTAURANT:", currentRestaurant);
+console.log("CURRENT RESTAURANT ID:", currentRestaurant?.id);
+
+      if (!currentRestaurant) {
+        document.getElementById('restaurant-header-content').innerHTML = `
+          <div style="text-align: center; width: 100%; padding: 3rem 0;">
+            <h2>Restaurant Not Found</h2>
+            <p style="color: var(--text-muted); margin: 1rem 0;">The requested restaurant could not be found or has closed.</p>
+            <a href="restaurants.html" class="btn btn-primary">Browse All Restaurants</a>
+          </div>
+        `;
+        return;
+      }
+
+      document.title = `${currentRestaurant.name} - FoodExpress Menu`;
+      renderRestaurantHeader(currentRestaurant);
+      renderRestaurantMenu(currentRestaurant);
+
+      // Re-render menu buttons when cart updates
+      window.addEventListener('cartUpdated', () => {
+        renderRestaurantMenu(currentRestaurant);
+      });
+    });
+
+    function renderRestaurantHeader(r) {
+      const header = document.getElementById('restaurant-header-content');
+      if (!header) return;
+
+      header.innerHTML = `
+        <img src="${r.imageUrl}" alt="${r.name}" class="restaurant-header-img">
+        <div class="restaurant-header-info">
+          <div class="restaurant-header-badges">
+            <span class="rating-badge">★ ${r.rating} (${r.reviewsCount} reviews)</span>
+            <span class="badge ${r.isOpen ? 'badge-success' : 'badge-danger'}">${r.isOpen ? 'Open Now' : 'Closed'}</span>
+            ${r.promo ? `<span class="badge badge-warning">${r.promo}</span>` : ''}
+          </div>
+          <h1 class="restaurant-title-lg">${r.name}</h1>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">${r.cuisine}</p>
+          <div class="restaurant-header-meta">
+            <span>⏱️ <strong>${r.deliveryTime}</strong> delivery</span>
+            <span>🛵 <strong>₹${r.deliveryFee.toFixed(2)}</strong> delivery fee</span>
+            <span>💵 Min order: <strong>₹${r.minOrder.toFixed(2)}</strong></span>
+            <span>📍 ${r.address}</span>
+            <span>📞 ${r.phone}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRestaurantMenu(r) {
+      const sidebarNav = document.getElementById('menu-categories-nav');
+      const content = document.getElementById('menu-items-content');
+      if (!content || !sidebarNav) return;
+
+      // Group menu items by category
+      const categoriesMap = {};
+      r.menu.forEach(item => {
+        const cat = item.category || 'general';
+        if (!categoriesMap[cat]) categoriesMap[cat] = [];
+        categoriesMap[cat].push(item);
+      });
+
+      const catKeys = Object.keys(categoriesMap);
+
+      // Render Sidebar Navigation
+      sidebarNav.innerHTML = catKeys.map((catKey, idx) => `
+        <li>
+          <a href="#cat-${catKey}" class="menu-nav-item ${idx === 0 ? 'active' : ''}">
+            ${capitalize(catKey)} (${categoriesMap[catKey].length})
+          </a>
+        </li>
+      `).join('');
+
+      // Render Menu Items by Category Section
+      content.innerHTML = catKeys.map(catKey => `
+        <section id="cat-${catKey}" class="menu-category-section">
+          <h3 class="menu-category-title">
+            <span>${capitalize(catKey)}</span>
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">${categoriesMap[catKey].length} dishes</span>
+          </h3>
+          <div class="category-dishes-list">
+            ${categoriesMap[catKey].map(dish => renderFoodItemCard(dish, r)).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function renderFoodItemCard(dish, restaurant) {
+      const quantityInCart = CartManager.getItemQuantity(dish.id);
+
+      let actionHtml = '';
+      if (quantityInCart > 0) {
+        actionHtml = `
+          <div class="qty-controller" style="margin-top: 0.5rem;">
+            <button class="qty-btn" onclick="modifyDishQty(${dish.id}, -1)" aria-label="Decrease quantity">−</button>
+            <span class="qty-display">${quantityInCart}</span>
+            <button class="qty-btn" onclick="modifyDishQty(${dish.id}, 1)" aria-label="Increase quantity">+</button>
+          </div>
+        `;
+      } else {
+        actionHtml = `
+          <button class="btn btn-primary btn-sm" style="margin-top: 0.5rem; width: 100px;" onclick="addDishToCart(${dish.id})">
+            + Add
+          </button>
+        `;
+      }
+
+      return `
+        <div class="menu-food-card">
+          <div class="menu-food-info">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+              <span class="diet-indicator ${dish.isVeg ? 'veg' : 'non-veg'}" title="${dish.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+              ${dish.isPopular ? '<span class="badge badge-warning" style="font-size: 0.65rem;">★ BESTSELLER</span>' : ''}
+            </div>
+            <h4 class="menu-food-name">${dish.name}</h4>
+            <div class="menu-food-price">₹${dish.price.toFixed(2)}</div>
+            <p class="menu-food-desc">${dish.description}</p>
+          </div>
+          <div class="menu-food-action">
+            <img src="${dish.imageUrl}" alt="${dish.name}" class="menu-food-img" loading="lazy">
+            ${actionHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function addDishToCart(dishId) {
+      if (!currentRestaurant) return;
+      const dish = currentRestaurant.menu.find(d => d.id === dishId);
+      if (dish) {
+        CartManager.addToCart(dish, currentRestaurant);
+      }
+    }
+
+    function modifyDishQty(dishId, delta) {
+      CartManager.updateQuantity(dishId, delta);
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - FoodExpress</title>
+  <meta name="description" content="Sign in to your FoodExpress account to order food or manage your restaurant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" aria-label="FoodExpress Home">
+        <div class="brand-logo-icon">🍔</div>
+        <div>Food<span>Express</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="register.html" class="btn btn-outline btn-sm">Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Welcome Back</h1>
+        <p>Sign in to your FoodExpress account</p>
+      </div>
+
+      <!-- Quick Demo Login Helpers for Phase 1 -->
+      <div class="demo-accounts-bar">
+        <span>⚡ Quick 1-Click Demo Accounts:</span>
+        <div class="demo-btn-group">
+          <button type="button" class="demo-btn" onclick="AuthManager.fillDemo('customer')">👤 Customer</button>
+          <button type="button" class="demo-btn" onclick="AuthManager.fillDemo('owner')">👨‍🍳 Owner</button>
+          <button type="button" class="demo-btn" onclick="AuthManager.fillDemo('admin')">🛡️ Admin</button>
+        </div>
+      </div>
+
+      <form class="auth-form" id="login-form" onsubmit="handleLoginSubmit(event)">
+        <!-- Role Selection -->
+        <div class="form-group">
+          <label class="form-label">I am signing in as:</label>
+          <div class="role-selector">
+            <div class="role-option">
+              <input type="radio" name="role" id="role-customer" value="customer" checked>
+              <label for="role-customer">👤 Customer</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="role" id="role-owner" value="restaurant_owner">
+              <label for="role-owner">👨‍🍳 Partner</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address *</label>
+          <input type="email" id="email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <label for="password" class="form-label">Password *</label>
+          <a href="forgot-password.html" style="font-size: var(--font-size-xs); color: var(--primary);">
+      Forgot?
+    </a>            
+          </div>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-lg);">
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: var(--font-size-xs); color: var(--text-muted); cursor: pointer;">
+            <input type="checkbox" checked style="accent-color: var(--primary);"> Remember me
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit-btn">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account yet? <a href="register.html">Sign Up for Free</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top: 0;">
+    <div class="container text-center" style="padding: var(--spacing-lg) 0; font-size: var(--font-size-xs); color: #94a3b8;">
+      &copy; 2026 FoodExpress Inc. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/restaurant.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    async function handleLoginSubmit(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!email || !password) {
+            showToast("Please provide both email and password.", "error");
+            return;
+        }
+
+        const submitBtn = document.getElementById('login-submit-btn');
+
+        submitBtn.textContent = "Signing In...";
+        submitBtn.disabled = true;
+
+        try {
+            const user = await AuthManager.login(email, password);
+
+            showToast(`Welcome back, ${user.name}!`, "success");
+
+            setTimeout(() => {
+                if (user.role === 'restaurant_owner') {
+                    window.location.href = 'restaurant-owner/dashboard.html';
+                } else if (user.role === 'admin') {
+                    window.location.href = 'admin/dashboard.html';
+                } else {
+                    window.location.href = 'restaurants.html';
+                }
+            }, 600);
+
+        } catch (error) {
+            console.error("Login failed:", error);
+
+            showToast(
+                error.message || "Invalid email or password.",
+                "error"
+            );
+
+            submitBtn.textContent = "Sign In";
+            submitBtn.disabled = false;
+        }
+    }
+</script>
+</body>
+</html>

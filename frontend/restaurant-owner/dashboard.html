@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Portal | FoodExpress</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <style>
+        .partner-page {
+            min-height: 100vh;
+            background: #f7f7f7;
+        }
+
+        .partner-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 16px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .partner-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ff5a1f;
+            text-decoration: none;
+        }
+
+        .partner-logo span {
+            color: #222;
+        }
+
+        .partner-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .partner-user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .logout-btn {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #f3f3f3;
+        }
+
+        .partner-layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            min-height: calc(100vh - 73px);
+        }
+
+        .partner-sidebar {
+            background: #ffffff;
+            border-right: 1px solid #e5e5e5;
+            padding: 25px 15px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888;
+            margin: 0 10px 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #fff1eb;
+            color: #ff5a1f;
+        }
+
+        .partner-content {
+            padding: 30px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .welcome-section {
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h1 {
+            margin: 0 0 6px;
+            font-size: 30px;
+            color: #222;
+        }
+
+        .welcome-section p {
+            margin: 0;
+            color: #777;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-label {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #222;
+        }
+
+        .view-all {
+            color: #ff5a1f;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .order-row {
+            display: grid;
+            grid-template-columns: 1fr 100px 130px 100px;
+            gap: 15px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: #222;
+        }
+
+        .order-customer {
+            color: #777;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .order-price {
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-preparing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-ready {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-new {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-name {
+            font-weight: 600;
+        }
+
+        .menu-price {
+            color: #ff5a1f;
+            font-weight: 700;
+        }
+
+        .availability-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .availability-text strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .availability-text span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #ccc;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .switch input:checked + .slider {
+            background: #ff5a1f;
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(24px);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .action-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            background: #fff;
+        }
+
+        .action-btn:hover {
+            border-color: #ff5a1f;
+            color: #ff5a1f;
+        }
+
+        @media (max-width: 1000px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .partner-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .partner-sidebar {
+                display: none;
+            }
+
+            .partner-content {
+                padding: 20px 15px;
+            }
+
+            .partner-header {
+                padding: 14px 15px;
+            }
+
+            .partner-user-name {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .order-row {
+                grid-template-columns: 1fr;
+                gap: 7px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="partner-page">
+
+    <!-- Header -->
+    <header class="partner-header">
+        <a href="../index.html" class="partner-logo">
+            Food<span>Express</span>
+        </a>
+
+        <div class="partner-user">
+            <span class="partner-user-name">Welcome, Restaurant Partner</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="partner-layout">
+
+        <!-- Sidebar -->
+        <aside class="partner-sidebar">
+
+            <p class="sidebar-title">Partner Portal</p>
+
+            <a href="dashboard.html" class="sidebar-link active">
+                Dashboard
+            </a>
+
+            <a href="../restaurants.html" class="sidebar-link">
+                My Restaurant
+            </a>
+
+           <a href="menu.html" class="sidebar-link">
+    Food Menu
+</a>
+
+            <a href="../orders.html" class="sidebar-link">
+                Orders
+            </a>
+
+            <a href="../index.html" class="sidebar-link">
+                View Website
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="partner-content">
+
+            <section class="welcome-section">
+                <h1>
+    Welcome, <span id="owner-restaurant-name">Restaurant Partner</span>
+</h1>
+                <p>Manage your restaurant, menu and customer orders.</p>
+            </section>
+
+            <!-- Statistics -->
+          <section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Today's Orders</div>
+        <div class="stat-value" id="today-orders">0</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Today's Sales</div>
+        <div class="stat-value" id="today-sales">₹0</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value" id="total-orders">0</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Menu Items</div>
+<div class="stat-value" id="menu-items-count">0</div>
+    </div>
+
+</section>
+
+            <div class="dashboard-grid">
+
+                <!-- Left Column -->
+                <div>
+
+                    <!-- Orders -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+                            <h2>Recent Orders</h2>
+                            <a href="../orders.html" class="view-all">View All</a>
+                        </div>
+
+                       
+
+                     
+
+                           <div id="recent-orders-container">
+        <p style="padding: 20px 0;">Loading orders...</p>
+    </div>
+
+
+                    </section>
+
+                    <!-- Menu -->
+                    <section class="dashboard-card">
+
+    <div class="card-header">
+        <h2>Popular Menu Items</h2>
+        <a href="menu.html" class="view-all">
+    Manage
+</a>
+    </div>
+
+    <div id="popular-menu-container">
+        <p>Loading menu items...</p>
+    </div>
+
+</section>
+
+                </div>
+
+                <!-- Right Column -->
+                <div>
+
+                    <!-- Restaurant Availability -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+                            <h2>Restaurant Status</h2>
+                        </div>
+
+                        <div class="availability-card">
+
+                            <div class="availability-text">
+                                <strong id="statusText">Restaurant is Open</strong>
+                                <span>Customers can place orders.</span>
+                            </div>
+
+                            <label class="switch">
+                                <input
+                                    type="checkbox"
+                                    id="availabilityToggle"
+                                    checked
+                                    onchange="toggleRestaurant()"
+                                >
+                                <span class="slider"></span>
+                            </label>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Quick Actions -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+                            <h2>Quick Actions</h2>
+                        </div>
+
+                        <div class="quick-actions">
+
+                           <a href="menu.html" class="action-btn">
+    Manage Menu
+</a>
+
+                            <a href="../orders.html" class="action-btn">
+                                View Orders
+                            </a>
+
+                            <a href="../restaurants.html" class="action-btn">
+                                Restaurant
+                            </a>
+
+                            <a href="../index.html" class="action-btn">
+                                Home
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Performance -->
+                    <section class="dashboard-card">
+
+    <div class="card-header">
+        <h2>This Month</h2>
+    </div>
+
+    <div class="menu-item">
+        <span>Orders</span>
+        <strong id="monthly-orders">0</strong>
+    </div>
+
+    <div class="menu-item">
+        <span>Revenue</span>
+        <strong id="monthly-revenue">₹0.00</strong>
+    </div>
+
+    <div class="menu-item">
+        <span>Average Order</span>
+        <strong id="average-order">₹0.00</strong>
+    </div>
+
+</section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+ async function toggleRestaurant() {
+    const toggle = document.getElementById("availabilityToggle");
+    const statusText = document.getElementById("statusText");
+
+    const token = localStorage.getItem("foodexpress_token");
+
+    if (!token) {
+        return;
+    }
+
+    const isOpen = toggle.checked;
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/restaurant-owner/status",
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    isOpen: isOpen
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to update restaurant status"
+            );
+        }
+
+        statusText.textContent = isOpen
+            ? "Restaurant is Open"
+            : "Restaurant is Closed";
+
+        console.log(data.message);
+
+    } catch (error) {
+        console.error("Restaurant status error:", error);
+
+        toggle.checked = !isOpen;
+
+        statusText.textContent = toggle.checked
+            ? "Restaurant is Open"
+            : "Restaurant is Closed";
+
+        alert("Unable to update restaurant status.");
+    }
+}
+async function loadRestaurantStatus() {
+    const token = localStorage.getItem("foodexpress_token");
+
+    if (!token) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/restaurant-owner/status",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to load restaurant status"
+            );
+        }
+
+        const isOpen = Boolean(data.restaurant.is_open);
+
+        const toggle = document.getElementById("availabilityToggle");
+        const statusText = document.getElementById("statusText");
+
+        toggle.checked = isOpen;
+
+        statusText.textContent = isOpen
+            ? "Restaurant is Open"
+            : "Restaurant is Closed";
+
+    } catch (error) {
+        console.error("Load restaurant status error:", error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadRestaurantStatus);
+
+    function updateOrder(orderId) {
+        alert(
+            "Order " + orderId +
+            " status update will be connected to the backend later."
+        );
+    }
+
+    function logout() {
+        const confirmLogout = confirm("Are you sure you want to logout?");
+
+        if (confirmLogout) {
+            window.location.href = "../index.html";
+        }
+    }
+    async function loadOwnerRestaurant() {
+    const token = localStorage.getItem("foodexpress_token");
+
+    if (!token) {
+        alert("Please login first.");
+        window.location.href = "../login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/restaurant-owner/restaurant",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to load restaurant");
+        }
+
+        document.getElementById("owner-restaurant-name").textContent =
+            data.restaurant.name;
+
+        console.log("Owner restaurant:", data.restaurant);
+
+    } catch (error) {
+        console.error("Partner Portal error:", error);
+        alert("Unable to load your restaurant.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadOwnerRestaurant);
+async function loadDashboardStats() {
+    const token = localStorage.getItem("foodexpress_token");
+
+    if (!token) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/restaurant-owner/stats",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to load statistics"
+            );
+        }
+
+        document.getElementById("today-orders").textContent =
+            data.stats.todayOrders;
+
+        document.getElementById("today-sales").textContent =
+            "₹" + Number(data.stats.todaySales).toFixed(2);
+
+        document.getElementById("total-orders").textContent =
+            data.stats.totalOrders;
+            document.getElementById("menu-items-count").textContent =
+    data.stats.menuItems;
+
+    } catch (error) {
+        console.error("Dashboard statistics error:", error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadDashboardStats);
+async function loadRecentOrders() {
+    const token = localStorage.getItem("foodexpress_token");
+
+    if (!token) {
+        return;
+    }
+
+    const container = document.getElementById(
+        "recent-orders-container"
+    );
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/restaurant-owner/orders",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to load orders"
+            );
+        }
+
+        if (data.orders.length === 0) {
+            container.innerHTML = `
+                <p style="padding: 20px 0;">
+                    No orders yet.
+                </p>
+            `;
+            return;
+        }
+
+        container.innerHTML = data.orders.map(order => {
+
+            const status = order.status || "Placed";
+
+            const statusClass =
+                status.toLowerCase().replace(/\s+/g, "-");
+
+            return `
+                <div class="order-row">
+
+                    <div>
+                        <div class="order-id">
+                            #${order.id}
+                        </div>
+
+                        <div class="order-customer">
+                            ${order.customer_name}
+                        </div>
+                    </div>
+
+                    <div class="order-price">
+                        ₹${Number(order.subtotal || 0).toFixed(2)}
+                    </div>
+
+                    <div>
+                        <span class="status status-${statusClass}">
+                            ${status}
+                        </span>
+                    </div>
+
+                    <div>
+                        <button
+                            class="action-btn"
+                            onclick="updateOrder(${order.id})"
+                        >
+                            Update
+                        </button>
+                    </div>
+
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        console.error("Recent orders error:", error);
+
+        container.innerHTML = `
+            <p style="padding: 20px 0;">
+                Unable to load orders.
+            </p>
+        `;
+    }
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadRecentOrders
+);
+
+async function loadPopularMenuItems() {
+    const token = localStorage.getItem("foodexpress_token");
+
+    if (!token) {
+        return;
+    }
+
+    const container = document.getElementById(
+        "popular-menu-container"
+    );
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/restaurant-owner/menu",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to load menu items"
+            );
+        }
+
+        if (data.menuItems.length === 0) {
+            container.innerHTML = `
+                <p>No popular menu items yet.</p>
+            `;
+            return;
+        }
+
+        container.innerHTML = data.menuItems
+            .slice(0, 4)
+            .map(item => `
+                <div class="menu-item">
+                    <span>${item.name}</span>
+                    <strong>₹${Number(item.price).toFixed(2)}</strong>
+                </div>
+            `)
+            .join("");
+
+    } catch (error) {
+        console.error("Popular menu error:", error);
+
+        container.innerHTML = `
+            <p>Unable to load menu items.</p>
+        `;
+    }
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadPopularMenuItems
+);
+async function loadMonthlyStats() {
+    const token = localStorage.getItem("foodexpress_token");
+
+    if (!token) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/restaurant-owner/monthly-stats",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to load monthly statistics"
+            );
+        }
+
+        document.getElementById("monthly-orders").textContent =
+            data.stats.monthlyOrders;
+
+        document.getElementById("monthly-revenue").textContent =
+            "₹" + Number(data.stats.monthlyRevenue).toFixed(2);
+
+        document.getElementById("average-order").textContent =
+            "₹" + Number(data.stats.averageOrder).toFixed(2);
+
+    } catch (error) {
+        console.error("Monthly statistics error:", error);
+    }
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadMonthlyStats
+);
+
+</script>
+
+</body>
+</html>

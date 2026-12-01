@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an Account - FoodExpress</title>
+  <meta name="description" content="Register a new account on FoodExpress to order delicious food or list your restaurant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" aria-label="FoodExpress Home">
+        <div class="brand-logo-icon">🍔</div>
+        <div>Food<span>Express</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card" style="max-width: 520px;">
+      <div class="auth-header">
+        <h1>Join FoodExpress</h1>
+        <p>Order mouth-watering dishes or become a restaurant partner</p>
+      </div>
+
+      <form class="auth-form" id="register-form" onsubmit="handleRegisterSubmit(event)">
+        <!-- Role Selection -->
+        <div class="form-group">
+          <label class="form-label">I want to register as a:</label>
+          <div class="role-selector">
+            <div class="role-option">
+              <input type="radio" name="role" id="reg-customer" value="customer" checked onchange="toggleOwnerFields()">
+              <label for="reg-customer">👤 Hungry Customer</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="role" id="reg-owner" value="restaurant_owner" onchange="toggleOwnerFields()">
+              <label for="reg-owner">👨‍🍳 Restaurant Partner</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name *</label>
+          <input type="text" id="name" class="form-control" placeholder="e.g. Sarah Connor" required autocomplete="name">
+        </div>
+
+        <!-- Conditional Restaurant Name for Owner -->
+        <div class="form-group" id="restaurant-name-group" style="display: none;">
+          <label for="restaurant-name" class="form-label">Restaurant / Kitchen Name *</label>
+          <input type="text" id="restaurant-name" class="form-control" placeholder="e.g. Bella Italia Bistro">
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address *</label>
+          <input type="email" id="email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number *</label>
+          <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000" required autocomplete="tel">
+        </div>
+
+        <div class="form-group">
+         <label for="address" class="form-label">Delivery Address *</label>
+        <textarea
+    id="address"
+    class="form-control"
+    placeholder="Enter your full delivery address"
+    required
+    rows="3"
+    autocomplete="street-address"
+  ></textarea>
+</div>
+
+
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <div class="form-group">
+            <label for="password" class="form-label">Password *</label>
+            <input type="password" id="password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password" class="form-label">Confirm Password *</label>
+            <input type="password" id="confirm-password" class="form-control" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: var(--font-size-xs); color: var(--text-muted); cursor: pointer;">
+            <input type="checkbox" required style="accent-color: var(--primary); margin-top: 3px;">
+            <span>I agree to FoodExpress's Terms of Service and Privacy Policy.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="register-submit-btn">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign In here</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top: 0;">
+    <div class="container text-center" style="padding: var(--spacing-lg) 0; font-size: var(--font-size-xs); color: #94a3b8;">
+      &copy; 2026 FoodExpress Inc. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/restaurant.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    function toggleOwnerFields() {
+        const isOwner = document.getElementById('reg-owner').checked;
+        const group = document.getElementById('restaurant-name-group');
+        const input = document.getElementById('restaurant-name');
+
+        if (isOwner) {
+            group.style.display = 'block';
+            input.required = true;
+        } else {
+            group.style.display = 'none';
+            input.required = false;
+        }
+    }
+
+
+    async function handleRegisterSubmit(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPass = document.getElementById('confirm-password').value;
+
+        // Check password
+        if (password !== confirmPass) {
+            showToast(
+                "Passwords do not match. Please verify.",
+                "error"
+            );
+            return;
+        }
+
+        const submitBtn =
+            document.getElementById('register-submit-btn');
+
+        submitBtn.textContent = "Creating Account...";
+        submitBtn.disabled = true;
+
+        try {
+
+            const result = await AuthManager.register(
+                name,
+                email,
+                password,
+                phone,
+                //""
+                address
+            );
+
+            showToast(
+                "Account created successfully!",
+                "success"
+            );
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 800);
+
+        } catch (error) {
+
+            console.error(
+                "Registration failed:",
+                error
+            );
+
+            showToast(
+                error.message || "Registration failed.",
+                "error"
+            );
+
+            submitBtn.textContent = "Create Account";
+            submitBtn.disabled = false;
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | FoodExpress</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <style>
+        .admin-page {
+            min-height: 100vh;
+            background: #f7f7f7;
+        }
+
+        .admin-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 16px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ff5a1f;
+            text-decoration: none;
+        }
+
+        .admin-logo span {
+            color: #222;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .logout-btn {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #f3f3f3;
+        }
+
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            min-height: calc(100vh - 73px);
+        }
+
+        .admin-sidebar {
+            background: #ffffff;
+            border-right: 1px solid #e5e5e5;
+            padding: 25px 15px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888;
+            margin: 0 10px 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #444;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #fff1eb;
+            color: #ff5a1f;
+        }
+
+        .admin-content {
+            padding: 30px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .welcome-section {
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h1 {
+            margin: 0 0 6px;
+            font-size: 30px;
+            color: #222;
+        }
+
+        .welcome-section p {
+            margin: 0;
+            color: #777;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-label {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: #ffffff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #222;
+        }
+
+        .view-all {
+            color: #ff5a1f;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .data-row {
+            display: grid;
+            grid-template-columns: 1fr 120px 120px;
+            gap: 15px;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-title {
+            font-weight: 700;
+            color: #222;
+        }
+
+        .data-subtitle {
+            color: #777;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-blocked {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            background: #ffffff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            border-color: #ff5a1f;
+            color: #ff5a1f;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quick-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            background: #fff;
+        }
+
+        .quick-btn:hover {
+            border-color: #ff5a1f;
+            color: #ff5a1f;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item span {
+            color: #777;
+        }
+
+        .summary-item strong {
+            color: #222;
+        }
+
+        @media (max-width: 1000px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                display: none;
+            }
+
+            .admin-content {
+                padding: 20px 15px;
+            }
+
+            .admin-header {
+                padding: 14px 15px;
+            }
+
+            .admin-user-name {
+                display: none;
+            }
+
+            .data-row {
+                grid-template-columns: 1fr;
+                gap: 7px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-page">
+
+    <!-- Header -->
+    <header class="admin-header">
+
+        <a href="../index.html" class="admin-logo">
+            Food<span>Express</span>
+        </a>
+
+        <div class="admin-user">
+            <span class="admin-user-name">Administrator</span>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <p class="sidebar-title">Admin Panel</p>
+
+            <a href="dashboard.html" class="sidebar-link active">
+                Dashboard
+            </a>
+
+            <a href="../restaurants.html" class="sidebar-link">
+                Restaurants
+            </a>
+
+            <a href="../orders.html" class="sidebar-link">
+                Orders
+            </a>
+
+            <a href="../index.html" class="sidebar-link">
+                Website
+            </a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-content">
+
+            <section class="welcome-section">
+
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Manage users, restaurants, orders and platform activity.
+                </p>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-label">
+                        Total Users
+                    </div>
+
+                    <div class="stat-value">
+                        2,450
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-label">
+                        Restaurants
+                    </div>
+
+                    <div class="stat-value">
+                        128
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-label">
+                        Total Orders
+                    </div>
+
+                    <div class="stat-value">
+                        8,642
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-label">
+                        Revenue
+                    </div>
+
+                    <div class="stat-value">
+                        ₹24.8L
+                    </div>
+                </div>
+
+            </section>
+
+
+            <div class="dashboard-grid">
+
+                <!-- Left -->
+                <div>
+
+                    <!-- Recent Orders -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Recent Orders
+                            </h2>
+
+                            <a href="../orders.html" class="view-all">
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div class="data-row">
+
+                            <div>
+                                <div class="data-title">
+                                    #FE2045
+                                </div>
+
+                                <div class="data-subtitle">
+                                    Rahul Sharma
+                                </div>
+                            </div>
+
+                            <strong>
+                                ₹620
+                            </strong>
+
+                            <span class="status status-active">
+                                Delivered
+                            </span>
+
+                        </div>
+
+
+                        <div class="data-row">
+
+                            <div>
+                                <div class="data-title">
+                                    #FE2044
+                                </div>
+
+                                <div class="data-subtitle">
+                                    Priya Das
+                                </div>
+                            </div>
+
+                            <strong>
+                                ₹450
+                            </strong>
+
+                            <span class="status status-pending">
+                                Preparing
+                            </span>
+
+                        </div>
+
+
+                        <div class="data-row">
+
+                            <div>
+                                <div class="data-title">
+                                    #FE2043
+                                </div>
+
+                                <div class="data-subtitle">
+                                    Amit Roy
+                                </div>
+                            </div>
+
+                            <strong>
+                                ₹780
+                            </strong>
+
+                            <span class="status status-active">
+                                Confirmed
+                            </span>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Restaurants -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Restaurant Partners
+                            </h2>
+
+                            <a href="../restaurants.html" class="view-all">
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div class="data-row">
+
+                            <div>
+                                <div class="data-title">
+                                    Spice Garden
+                                </div>
+
+                                <div class="data-subtitle">
+                                    Kolkata
+                                </div>
+                            </div>
+
+                            <span class="status status-active">
+                                Active
+                            </span>
+
+                            <button
+                                class="action-btn"
+                                onclick="manageRestaurant('Spice Garden')">
+                                Manage
+                            </button>
+
+                        </div>
+
+
+                        <div class="data-row">
+
+                            <div>
+                                <div class="data-title">
+                                    Food Corner
+                                </div>
+
+                                <div class="data-subtitle">
+                                    New Delhi
+                                </div>
+                            </div>
+
+                            <span class="status status-active">
+                                Active
+                            </span>
+
+                            <button
+                                class="action-btn"
+                                onclick="manageRestaurant('Food Corner')">
+                                Manage
+                            </button>
+
+                        </div>
+
+
+                        <div class="data-row">
+
+                            <div>
+                                <div class="data-title">
+                                    Tasty Bites
+                                </div>
+
+                                <div class="data-subtitle">
+                                    Mumbai
+                                </div>
+                            </div>
+
+                            <span class="status status-pending">
+                                Pending
+                            </span>
+
+                            <button
+                                class="action-btn"
+                                onclick="manageRestaurant('Tasty Bites')">
+                                Review
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- Right -->
+                <div>
+
+                    <!-- Quick Actions -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Quick Actions
+                            </h2>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+                            <a href="../restaurants.html"
+                               class="quick-btn">
+                                Restaurants
+                            </a>
+
+                            <a href="../orders.html"
+                               class="quick-btn">
+                                Orders
+                            </a>
+
+                            <a href="../index.html"
+                               class="quick-btn">
+                                Website
+                            </a>
+
+                            <a href="../login.html"
+                               class="quick-btn">
+                                Users
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Platform Summary -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Platform Summary
+                            </h2>
+
+                        </div>
+
+
+                        <div class="summary-item">
+                            <span>Active Users</span>
+                            <strong>2,184</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Active Restaurants</span>
+                            <strong>116</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Pending Restaurants</span>
+                            <strong>12</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Today's Orders</span>
+                            <strong>386</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Cancelled Orders</span>
+                            <strong>18</strong>
+                        </div>
+
+                    </section>
+
+
+                    <!-- System Status -->
+                    <section class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                System Status
+                            </h2>
+
+                        </div>
+
+
+                        <div class="summary-item">
+                            <span>Website</span>
+
+                            <span class="status status-active">
+                                Online
+                            </span>
+                        </div>
+
+
+                        <div class="summary-item">
+                            <span>API</span>
+
+                            <span class="status status-active">
+                                Online
+                            </span>
+                        </div>
+
+
+                        <div class="summary-item">
+                            <span>Database</span>
+
+                            <span class="status status-active">
+                                Connected
+                            </span>
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function manageRestaurant(name) {
+
+        alert(
+            "Restaurant management for " +
+            name +
+            " will be connected to the backend later."
+        );
+
+    }
+
+
+    function logout() {
+
+        const confirmLogout =
+            confirm("Are you sure you want to logout?");
+
+        if (confirmLogout) {
+
+            window.location.href =
+                "../index.html";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

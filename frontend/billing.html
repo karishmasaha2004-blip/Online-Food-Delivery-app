@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Invoice</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .invoice-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .invoice-header h1 {
+            margin: 0;
+        }
+
+        .invoice-info {
+            margin-bottom: 25px;
+        }
+
+        .invoice-info p {
+            margin: 6px 0;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .invoice-table th,
+        .invoice-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .invoice-table th:last-child,
+        .invoice-table td:last-child {
+            text-align: right;
+        }
+
+        .invoice-total {
+            margin-left: auto;
+            max-width: 300px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+        }
+
+        .grand-total {
+            font-size: 20px;
+            font-weight: bold;
+            border-top: 2px solid #222;
+            margin-top: 8px;
+            padding-top: 12px;
+        }
+
+        .invoice-actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .download-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff6b35;
+            color: white;
+            font-size: 16px;
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+        }
+
+        @media print {
+            .invoice-actions {
+                display: none;
+            }
+
+            .invoice-container {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="invoice-container" id="invoice-container">
+
+        <div class="loading" id="loading">
+            Loading invoice...
+        </div>
+
+        <div id="invoice-content" style="display:none;">
+
+            <div class="invoice-header">
+                <div>
+                    <h1>FoodExpress</h1>
+                    <p>Food Delivery Invoice</p>
+                </div>
+
+                <div>
+                    <strong>Invoice</strong>
+                    <p id="invoice-order-id"></p>
+                    <p id="invoice-date"></p>
+                </div>
+            </div>
+
+            <div class="invoice-info">
+                <h3>Customer Details</h3>
+                <p><strong>Name:</strong> <span id="customer-name"></span></p>
+                <p><strong>Email:</strong> <span id="customer-email"></span></p>
+                <p><strong>Delivery Address:</strong> <span id="delivery-address"></span></p>
+            </div>
+
+            <div class="invoice-info">
+                <h3>Restaurant</h3>
+                <p id="restaurant-name"></p>
+            </div>
+
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody id="invoice-items">
+                </tbody>
+            </table>
+
+            <div class="invoice-total">
+
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal"></span>
+                </div>
+
+                <div class="total-row">
+                    <span>Delivery Fee</span>
+                    <span id="delivery-fee"></span>
+                </div>
+
+                <div class="total-row">
+                    <span>Tax</span>
+                    <span id="tax"></span>
+                </div>
+
+                <div class="total-row">
+                    <span>Discount</span>
+                    <span id="discount"></span>
+                </div>
+
+                <div class="total-row grand-total">
+                    <span>Total</span>
+                    <span id="total"></span>
+                </div>
+
+            </div>
+
+            <div class="invoice-info">
+                <p>
+                    <strong>Payment Method:</strong>
+                    <span id="payment-method"></span>
+                </p>
+
+                <p>
+                    <strong>Order Status:</strong>
+                    <span id="order-status"></span>
+                </p>
+            </div>
+
+            <div class="invoice-actions">
+                <button class="download-btn" onclick="downloadInvoice()">
+                    Download Invoice PDF
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/billing.js"></script>
+
+</body>
+</html>

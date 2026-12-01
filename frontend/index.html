@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodExpress - Fast, Fresh Food Delivered to Your Door</title>
+  <meta name="description" content="Order food online from top local restaurants. Fast delivery, fresh ingredients, and real-time tracking with FoodExpress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/restaurant.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" aria-label="FoodExpress Home">
+        <div class="brand-logo-icon">🍔</div>
+        <div>Food<span>Express</span></div>
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li>
+  <a href="restaurants.html" class="nav-link">Restaurants</a>
+</li>
+
+<li>
+  <a href="orders.html" class="nav-link">My Orders</a>
+</li>
+
+<li>
+  <a href="restaurant-owner/dashboard.html" class="nav-link">Partner Portal</a>
+</li>
+
+<li>
+  <a href="admin/dashboard.html" class="nav-link">Admin Portal</a>
+</li>
+<li>
+  <a href="chatbot.html" class="nav-link">🤖 Chatbot</a>
+</li>
+          
+        </ul>
+      </nav>
+
+      <!-- User Actions & Cart -->
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-button" aria-label="View Shopping Cart">
+          <span>🛒</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+
+        <!-- Dynamic User Auth Container (Login/Register or User Avatar Dropdown) -->
+        <div id="navbar-auth-container">
+          <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-content">
+        <div class="hero-badge">⚡ Ultra Fast 30-Min Delivery</div>
+        <h1 class="hero-title">Delicious Food From Top Chefs <span>Delivered To Your Door</span></h1>
+        <p class="hero-subtitle">Discover handcrafted pizzas, gourmet burgers, aromatic biryanis, and healthy greens from the finest local kitchens.</p>
+
+        <!-- Search Box -->
+        <form class="hero-search-box" id="hero-search-form" onsubmit="handleHeroSearch(event)">
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="hero-search-input" placeholder="Search dishes, cuisines, or restaurants..." autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary">Find Food</button>
+        </form>
+
+        <!-- Popular Tags -->
+        <div class="hero-tags">
+          <span>Popular searches:</span>
+          <a href="restaurants.html?category=pizza">Pizza</a>
+          <a href="restaurants.html?category=burgers">Burgers</a>
+          <a href="restaurants.html?category=biryani">Biryani</a>
+          <a href="restaurants.html?category=asian">Sushi & Ramen</a>
+          <a href="restaurants.html?category=healthy">Salads</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Food Categories Carousel/Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Explore by Category</h2>
+            <p class="section-subtitle">Find whatever you are craving right now</p>
+          </div>
+          <a href="restaurants.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+
+        <div class="categories-grid" id="home-categories-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional Offers Section -->
+    <section class="container">
+      <div class="offers-banner">
+        <div class="offers-text">
+          <span class="badge" style="background: rgba(255,255,255,0.25); color: white; margin-bottom: 0.5rem;">🎉 SPECIAL WELCOME OFFER</span>
+          <h3>Get 20% OFF Your First Order</h3>
+          <p>Use code at checkout to enjoy savings on your favourite meals.</p>
+          <div class="offers-code">USE CODE: <strong>FOODEXPRESS20</strong></div>
+        </div>
+        <a href="restaurants.html" class="btn btn-secondary btn-lg" style="color: var(--primary); font-weight: 700;">Order Now</a>
+      </div>
+    </section>
+
+    <!-- Featured Restaurants Section -->
+    <section class="section" style="background-color: #ffffff; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Popular Restaurants</h2>
+            <p class="section-subtitle">Hand-picked culinary destinations with top ratings</p>
+          </div>
+          <a href="restaurants.html" class="btn btn-outline btn-sm">Explore All Restaurants →</a>
+        </div>
+
+        <div class="restaurants-grid" id="home-restaurants-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Dishes Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Trending Dishes</h2>
+            <p class="section-subtitle">Most loved meals ordered by foodies near you</p>
+          </div>
+        </div>
+
+        <div class="dishes-grid" id="home-dishes-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose FoodExpress Section -->
+    <section class="section" style="background: var(--bg-surface); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center" style="max-width: 600px; margin: 0 auto var(--spacing-2xl);">
+          <h2 class="section-title">Why FoodExpress?</h2>
+          <p class="section-subtitle">We bring the best food experiences directly to your dining table with speed, care, and reliability.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-xl);">
+          <div style="text-align: center; padding: var(--spacing-lg); background: var(--bg-main); border-radius: var(--radius-lg);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚡</div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Superfast Delivery</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Hot and fresh food delivered directly to your doorstep in 30 minutes or less.</p>
+          </div>
+
+          <div style="text-align: center; padding: var(--spacing-lg); background: var(--bg-main); border-radius: var(--radius-lg);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌿</div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Quality & Hygiene</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Strict hygiene checks and freshly prepped ingredients with top hygiene certifications.</p>
+          </div>
+
+          <div style="text-align: center; padding: var(--spacing-lg); background: var(--bg-main); border-radius: var(--radius-lg);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📍</div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Live Order Tracking</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Real-time status progression from kitchen prep to your courier's arrival.</p>
+          </div>
+
+          <div style="text-align: center; padding: var(--spacing-lg); background: var(--bg-main); border-radius: var(--radius-lg);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💳</div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Flexible Payment</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Pay effortlessly using Cash on Delivery (COD) or mock digital payments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: white;">
+            <div class="brand-logo-icon">🍔</div>
+            <div>Food<span style="color: #ff7a45;">Express</span></div>
+          </a>
+          <p>FoodExpress is your premier online food delivery service connecting hungry customers with the best local kitchens, chefs, and dining hotspots.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <ul class="footer-links">
+            <li><a href="restaurants.html">All Restaurants</a></li>
+            <li><a href="restaurants.html?category=pizza">Pizza Delivery</a></li>
+            <li><a href="restaurants.html?category=burgers">Burgers & Fries</a></li>
+            <li><a href="restaurants.html?category=healthy">Salads & Bowls</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="orders.html">Track My Order</a></li>
+            <li><a href="cart.html">View Cart</a></li>
+            <li><a href="profile.html">Account Profile</a></li>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="restaurant-owner/dashboard.html">Restaurant Partner Portal</a></li>
+            <li><a href="admin/dashboard.html">Admin Master Portal</a></li>
+            <li><a href="register.html">Partner With Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FoodExpress Inc. All rights reserved. Built with modern HTML5, CSS3, and Vanilla JavaScript.</p>
+        <p>Phase 1 Static Foundation</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/restaurant.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    // Initialize Home Page Content
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHomeCategories();
+      renderHomeFeaturedRestaurants();
+      renderHomePopularDishes();
+    });
+
+    function renderHomeCategories() {
+      const container = document.getElementById('home-categories-grid');
+      if (!container) return;
+
+      const categories = getCategories();
+      container.innerHTML = categories.map(cat => `
+        <a href="restaurants.html?category=${cat.id}" class="category-card" aria-label="Browse ${cat.name}">
+          <div class="category-icon">${cat.icon}</div>
+          <span class="category-name">${cat.name}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderHomeFeaturedRestaurants() {
+      const container = document.getElementById('home-restaurants-grid');
+      if (!container) return;
+
+      const restaurants = getAllRestaurants().slice(0, 3);
+      container.innerHTML = restaurants.map(r => `
+        <div class="restaurant-card">
+          <div class="restaurant-card-img-wrapper">
+            <img src="${r.imageUrl}" alt="${r.name}" class="restaurant-card-img" loading="lazy">
+            <div class="restaurant-card-badges">
+              <span class="rating-badge">★ ${r.rating}</span>
+              ${r.promo ? `<span class="badge badge-warning">${r.promo}</span>` : ''}
+            </div>
+          </div>
+          <div class="restaurant-card-body">
+            <div class="restaurant-card-header">
+              <h3 class="restaurant-card-title">${r.name}</h3>
+            </div>
+            <p class="restaurant-card-cuisine">${r.cuisine}</p>
+            <div class="restaurant-card-meta">
+              <span class="restaurant-card-meta-item">⏱️ ${r.deliveryTime}</span>
+              <span class="restaurant-card-meta-item">🛵 $${r.deliveryFee.toFixed(2)} delivery</span>
+              <span class="restaurant-card-meta-item" style="margin-left: auto;">
+                <a href="restaurant.html?id=${r.id}" class="btn btn-primary btn-sm">View Menu</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHomePopularDishes() {
+      const container = document.getElementById('home-dishes-grid');
+      if (!container) return;
+
+      const dishes = getPopularDishes().slice(0, 4);
+      container.innerHTML = dishes.map(dish => {
+        const qty = CartManager.getItemQuantity(dish.id);
+        return `
+          <div class="dish-card">
+            <div class="dish-card-img-wrapper">
+              <img src="${dish.imageUrl}" alt="${dish.name}" class="dish-card-img" loading="lazy">
+            </div>
+            <div class="dish-card-body">
+              <div class="dish-card-top">
+                <span class="diet-indicator ${dish.isVeg ? 'veg' : 'non-veg'}" title="${dish.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">${dish.restaurantName}</span>
+              </div>
+              <h4 class="dish-card-title">${dish.name}</h4>
+              <p class="dish-card-desc">${dish.description}</p>
+              <div class="dish-card-bottom">
+                <span class="dish-price">$${dish.price.toFixed(2)}</span>
+                <button class="btn btn-primary btn-sm" onclick="addHomeDish(${dish.id}, ${dish.restaurantId})">
+                  + Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addHomeDish(dishId, restaurantId) {
+      const restaurant = getRestaurantById(restaurantId);
+      if (!restaurant) return;
+      const dish = restaurant.menu.find(d => d.id === dishId);
+      if (!dish) return;
+
+      CartManager.addToCart(dish, restaurant);
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById('hero-search-input').value.trim();
+      if (query) {
+        window.location.href = `restaurants.html?search=${encodeURIComponent(query)}`;
+      } else {
+        window.location.href = `restaurants.html`;
+      }
+    }
+  </script>
+</body>
+</html>

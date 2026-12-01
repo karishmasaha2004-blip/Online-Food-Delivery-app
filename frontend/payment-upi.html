@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>UPI Payment - FoodExpress</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/restaurant.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+
+      <a href="index.html" class="brand-logo" aria-label="FoodExpress Home">
+        <div class="brand-logo-icon">🍔</div>
+        <div>Food<span>Express</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="restaurants.html" class="nav-link">Restaurants</a></li>
+          <li><a href="orders.html" class="nav-link">My Orders</a></li>
+          <li><a href="restaurant-owner/dashboard.html" class="nav-link">Partner Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-button">
+          <span>🛒</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+
+        <div id="navbar-auth-container">
+          <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- Main -->
+  <main class="section">
+
+    <div class="container">
+
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">UPI Payment</h1>
+          <p class="section-subtitle">
+            Complete your payment using UPI
+          </p>
+        </div>
+      </div>
+
+
+      <div style="
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: var(--spacing-2xl);
+        align-items: start;
+      ">
+
+        <!-- Payment Section -->
+        <div>
+
+          <div style="
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-sm);
+          ">
+
+            <div style="
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              margin-bottom: var(--spacing-lg);
+              border-bottom: 1px solid var(--border-light);
+              padding-bottom: 0.75rem;
+            ">
+              <span style="font-size: 1.5rem;">📱</span>
+
+              <h3 style="font-size: 1.15rem; font-weight: 700;">
+                Pay using UPI
+              </h3>
+            </div>
+
+
+            <!-- UPI ID -->
+            <div class="form-group">
+
+              <label for="upi-id" class="form-label">
+                UPI ID
+              </label>
+
+              <input
+                type="text"
+                id="upi-id"
+                class="form-control"
+                placeholder="example@upi"
+              >
+
+            </div>
+
+
+            <!-- QR Demo -->
+            <div style="
+              text-align: center;
+              padding: 1.5rem;
+              margin-top: 1rem;
+              background: var(--primary-light);
+              border-radius: var(--radius-md);
+            ">
+
+              <div style="font-size: 4rem;">
+                ▦
+              </div>
+
+              <h4 style="margin-top: 0.75rem;">
+                Demo UPI Payment
+              </h4>
+
+              <p style="
+                color: var(--text-muted);
+                font-size: 0.85rem;
+                margin-top: 0.5rem;
+              ">
+                This is a test payment page.
+                No real money will be charged.
+              </p>
+
+            </div>
+
+
+            <!-- Pay Button -->
+            <button
+              type="button"
+              id="upi-pay-button"
+              class="btn btn-primary btn-block btn-lg"
+              style="margin-top: 1.5rem;"
+            >
+              💳 Pay with UPI
+            </button>
+
+
+            <a
+              href="checkout.html"
+              class="btn btn-secondary btn-block"
+              style="margin-top: 0.75rem;"
+            >
+              ← Back to Checkout
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- Order Summary -->
+        <aside style="
+          background: white;
+          border: 1px solid var(--border-color);
+          border-radius: var(--radius-lg);
+          padding: var(--spacing-lg);
+          box-shadow: var(--shadow-sm);
+        ">
+
+          <h3 style="
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+          ">
+            Order Summary
+          </h3>
+
+          <p
+            id="upi-restaurant-name"
+            style="
+              font-size: 0.85rem;
+              color: var(--primary);
+              font-weight: 700;
+              margin-bottom: var(--spacing-md);
+            "
+          ></p>
+
+
+          <!-- Items -->
+          <div
+            id="upi-items-list"
+            style="
+              max-height: 240px;
+              overflow-y: auto;
+              margin-bottom: var(--spacing-md);
+            "
+          ></div>
+
+
+          <!-- Totals -->
+          <div style="
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-light);
+            padding-top: var(--spacing-md);
+          ">
+
+            <div style="
+              display: flex;
+              justify-content: space-between;
+            ">
+              <span class="text-muted">Subtotal</span>
+              <strong id="upi-subtotal">₹0.00</strong>
+            </div>
+
+            <div style="
+              display: flex;
+              justify-content: space-between;
+            ">
+              <span class="text-muted">Delivery Fee</span>
+              <span id="upi-delivery">₹0.00</span>
+            </div>
+
+            <div style="
+              display: flex;
+              justify-content: space-between;
+            ">
+              <span class="text-muted">Tax (5%)</span>
+              <span id="upi-tax">₹0.00</span>
+            </div>
+
+            <div
+              id="upi-discount-row"
+              style="
+                display: none;
+                justify-content: space-between;
+                color: var(--success);
+                font-weight: 600;
+              "
+            >
+              <span>Discount</span>
+              <span id="upi-discount">-₹0.00</span>
+            </div>
+
+            <div style="
+              display: flex;
+              justify-content: space-between;
+              align-items: baseline;
+              border-top: 1px solid var(--border-light);
+              padding-top: var(--spacing-sm);
+              margin-top: 0.25rem;
+            ">
+
+              <span style="
+                font-size: 1rem;
+                font-weight: 700;
+              ">
+                Grand Total
+              </span>
+
+              <span
+                id="upi-total"
+                style="
+                  font-size: 1.6rem;
+                  font-weight: 800;
+                  color: var(--primary);
+                "
+              >
+                ₹0.00
+              </span>
+
+            </div>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 FoodExpress Inc. All rights reserved.
+        </p>
+
+        <p>
+          UPI Test Payment
+        </p>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- Existing Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+
+
+  <!-- UPI Page Script -->
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const cart = CartManager.getCart();
+      const totals = CartManager.getTotals();
+
+      /*
+       * Check cart
+       */
+      if (!cart.items || cart.items.length === 0) {
+
+        document.querySelector("main").innerHTML = `
+          <div class="container">
+            <div style="
+              text-align: center;
+              padding: 4rem 1rem;
+              background: white;
+              border-radius: var(--radius-lg);
+              border: 1px solid var(--border-color);
+            ">
+
+              <div style="font-size: 3.5rem;">
+                🛒
+              </div>
+
+              <h2>Your cart is empty</h2>
+
+              <p style="
+                color: var(--text-muted);
+                margin-bottom: 1.5rem;
+              ">
+                Add food to your cart before making a payment.
+              </p>
+
+              <a
+                href="restaurants.html"
+                class="btn btn-primary"
+              >
+                Browse Restaurants
+              </a>
+
+            </div>
+          </div>
+        `;
+
+        return;
+      }
+
+
+      /*
+       * Restaurant name
+       */
+      document.getElementById("upi-restaurant-name").textContent =
+        cart.restaurantName || "Selected Restaurant";
+
+
+      /*
+       * Cart items
+       */
+      const itemsContainer =
+        document.getElementById("upi-items-list");
+
+      itemsContainer.innerHTML = cart.items.map(item => `
+        <div style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.75rem 0;
+          border-bottom: 1px solid var(--border-light);
+        ">
+
+          <div style="
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          ">
+
+            <span class="diet-indicator ${item.isVeg ? "veg" : "non-veg"}"></span>
+
+            <span style="
+              font-weight: 600;
+              font-size: 0.9rem;
+            ">
+              ${item.name}
+
+              <span style="
+                color: var(--primary);
+              ">
+                x${item.quantity}
+              </span>
+
+            </span>
+
+          </div>
+
+          <span style="
+            font-weight: 700;
+            font-size: 0.9rem;
+          ">
+            ₹${(item.price * item.quantity).toFixed(2)}
+          </span>
+
+        </div>
+      `).join("");
+
+
+      /*
+       * Totals
+       */
+      document.getElementById("upi-subtotal").textContent =
+        `₹${totals.subtotal.toFixed(2)}`;
+
+      document.getElementById("upi-delivery").textContent =
+        `₹${totals.deliveryFee.toFixed(2)}`;
+
+      document.getElementById("upi-tax").textContent =
+        `₹${totals.tax.toFixed(2)}`;
+
+      document.getElementById("upi-total").textContent =
+        `₹${totals.total.toFixed(2)}`;
+
+
+      /*
+       * Discount
+       */
+      if (totals.discount > 0) {
+
+        document.getElementById("upi-discount-row").style.display = "flex";
+
+        document.getElementById("upi-discount").textContent =
+          `-₹${totals.discount.toFixed(2)}`;
+
+      }
+
+
+      /*
+       * Pay button
+       */
+      document.getElementById("upi-pay-button")
+        .addEventListener("click", function () {
+
+          const upiId =
+            document.getElementById("upi-id").value.trim();
+
+          if (!upiId) {
+
+            alert("Please enter your UPI ID.");
+
+            return;
+          }
+
+
+          /*
+           * Demo payment confirmation
+           */
+          const confirmed =
+            confirm(
+              "This is a demo UPI payment. No real money will be charged. Continue?"
+            );
+
+          if (!confirmed) {
+            return;
+          }
+
+
+          /*
+           * Check authentication
+           */
+          const token = AuthManager.getToken();
+
+          if (!token) {
+
+            alert("Please sign in before placing an order.");
+
+            window.location.href = "login.html";
+
+            return;
+          }
+
+
+          /*
+           * Prepare order items
+           */
+          const orderItems = cart.items.map(item => ({
+            restaurantId: Number(cart.restaurantId),
+            foodName: item.name || item.foodName,
+            quantity: Number(item.quantity),
+            price: Number(item.price)
+          }));
+
+
+          /*
+           * Place order
+           */
+          fetch("http://localhost:5000/api/orders", {
+
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
+
+            body: JSON.stringify({
+
+              totalAmount: Number(totals.total),
+
+              deliveryAddress:
+                AuthManager.getCurrentUser()?.address ||
+                "UPI Delivery Address",
+
+              paymentMethod: "UPI",
+
+              items: orderItems
+
+            })
+
+          })
+
+          .then(response => response.json())
+
+          .then(data => {
+
+            if (data.status !== "success") {
+
+              throw new Error(
+                data.message || "Payment failed"
+              );
+
+            }
+
+
+            /*
+             * Clear cart
+             */
+            CartManager.clearCart();
+
+
+            alert(
+              "UPI payment successful! Order placed successfully."
+            );
+
+
+            /*
+             * Redirect
+             */
+            window.location.href =
+              `orders.html?placed=${data.orderId}`;
+
+          })
+
+          .catch(error => {
+
+            console.error("UPI payment error:", error);
+
+            alert(
+              error.message ||
+              "UPI payment failed."
+            );
+
+          });
+
+        });
+
+    });
+
+  </script>
+
+</body>
+</html>
